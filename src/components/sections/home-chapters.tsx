@@ -12,7 +12,7 @@ import styles from "./home-chapters.module.css";
 
 export function HomeNetwork({ locale }: { locale: Locale }) {
   const Arrow = locale === "ar" ? ArrowUpLeft : ArrowUpRight;
-  const preview = clients.slice(0, 6);
+  const preview = clients.filter(client => client.website).slice(0, 6);
   return (
     <>
       <section className={styles.network} aria-labelledby="home-clients-title">
@@ -28,7 +28,7 @@ export function HomeNetwork({ locale }: { locale: Locale }) {
                     ) : (
                       <span dir="ltr">{client.name}</span>
                     )}
-                    <span className={styles.clientName} dir="ltr">{client.name}</span>
+                    <span className={styles.clientName} dir="auto">{locale === "ar" && client.nameAr ? client.nameAr : client.name}</span>
                   </a>
                 </li>
               ))}

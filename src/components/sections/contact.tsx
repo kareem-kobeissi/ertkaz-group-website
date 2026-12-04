@@ -90,11 +90,13 @@ export function Contact({ locale, showPageLink = false }: { locale: Locale; show
           </div>
 
           <div className="contact-directory" aria-label={copy.directoryLabel}>
-            <a className="contact-row contact-row--email" href={companyContact.emails.general.href} data-contact-row data-cursor="link">
-              <span className="contact-row__label">{copy.generalEmail}</span>
-              <span dir="ltr">{companyContact.emails.general.label}</span>
-              <ArrowUpRight aria-hidden="true" />
-            </a>
+            {(["general", "executive"] as const).map((key) => (
+              <a key={key} className="contact-row contact-row--email" href={companyContact.emails[key].href} data-contact-row data-cursor="link">
+                <span className="contact-row__label">{key === "general" ? copy.generalEmail : copy.executiveEmail}</span>
+                <span dir="ltr">{companyContact.emails[key].label}</span>
+                <ArrowUpRight aria-hidden="true" />
+              </a>
+            ))}
             <a className="contact-row" href={companyContact.phones.primary.href} data-contact-row data-cursor="link">
               <span className="contact-row__label">{copy.primaryPhone}</span>
               <span dir="ltr">{companyContact.phones.primary.label}</span>

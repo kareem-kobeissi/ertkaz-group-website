@@ -14,16 +14,6 @@ export type Partner = {
 // The Centre for High Performance Development is not listed here.
 export const partners: readonly Partner[] = [
   {
-    id: "qig",
-    name: "Qatari Investors Group",
-    nameAr: "مجموعة المستثمرين القطريين",
-    href: "https://www.qatariinvestors.com/ar/",
-    note: {
-      en: "",
-      ar: "",
-    },
-  },
-  {
     id: "abcc",
     name: "Arab British Chamber of Commerce",
     nameAr: "الغرفة التجارية العربية البريطانية",

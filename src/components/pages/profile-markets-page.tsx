@@ -1,8 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { MetricImage } from "@/components/ui/metric-image";
-import { directoryMetrics, editorialImages } from "@/data/editorial-visuals";
+import { MarketsMap } from "@/components/ui/markets-map";
 
 import { Container } from "@/components/layout/container";
 import { profileContent } from "@/content/profile-content";
@@ -30,27 +29,17 @@ export function ProfileMarketsPage({ locale }: { locale: Locale }) {
           defaults: { ease: "expo.out" },
         });
         timeline
-          .from("[data-markets-profile-meta]", { y: 18, autoAlpha: 0, duration: 0.75 })
           .from(split.lines, { yPercent: 112, duration: 1.25, stagger: 0.09 }, 0.08)
-          .from("[data-markets-profile-art]", { scale: 0.76, rotate: -12, autoAlpha: 0, duration: 1.15 }, 0.2)
           .from("[data-market-row]", { y: 34, autoAlpha: 0, duration: 0.9, stagger: 0.065 }, 0.38);
-
-        const parallax = gsap.to("[data-markets-profile-art]", {
-          rotate: 9,
-          yPercent: -12,
-          ease: "none",
-          scrollTrigger: { trigger: section, start: "top bottom", end: "bottom top", scrub: 1.1 },
-        });
 
         return () => {
           timeline.kill();
-          parallax.kill();
           split.revert();
         };
       });
 
       matchMedia.add("(prefers-reduced-motion: reduce)", () => {
-        gsap.set("[data-markets-profile-meta], [data-markets-profile-art], [data-market-row], [data-markets-profile-note]", { autoAlpha: 1, y: 0, rotate: 0, scale: 1 });
+        gsap.set("[data-market-row]", { autoAlpha: 1, y: 0 });
       });
       return () => matchMedia.revert();
     },
@@ -62,21 +51,6 @@ export function ProfileMarketsPage({ locale }: { locale: Locale }) {
     <section id="markets-overview" ref={sectionRef} className="markets-profile" aria-labelledby="markets-profile-title">
       <Container className="markets-profile__layout">
         <h2 id="markets-profile-title" ref={titleRef} className="markets-profile__title">{locale === "ar" ? "الأسواق والمناطق" : "Markets & regions"}</h2>
-        <p className="markets-profile__introduction" data-markets-profile-meta>{copy.introduction}</p>
-
-        <div className="markets-profile__art" data-markets-profile-art aria-hidden="true">
-          <svg viewBox="0 0 620 620" role="presentation">
-            <path d="m310 44 230 133v266L310 576 80 443V177Z" />
-            <path d="m310 134 152 88v176l-152 88-152-88V222Z" />
-            <path d="m310 228 71 41v82l-71 41-71-41v-82Z" />
-            <path d="M310 44v184M540 177l-159 92M540 443l-159-92M310 576V392M80 443l159-92M80 177l159 92" />
-            {copy.markets.map((_, index) => {
-              const points = [[310, 44], [540, 177], [540, 443], [310, 576], [80, 443]];
-              const [cx, cy] = points[index];
-              return <circle cx={cx} cy={cy} r="8" key={index} />;
-            })}
-          </svg>
-        </div>
 
         <div className="markets-profile__list">
           {copy.markets.map((market) => (
@@ -88,9 +62,7 @@ export function ProfileMarketsPage({ locale }: { locale: Locale }) {
           ))}
         </div>
 
-        <div className="markets-profile__visual" data-markets-profile-meta>
-          <MetricImage image={editorialImages.trade} metric={directoryMetrics(locale).services} />
-        </div>
+        <MarketsMap locale={locale} />
       </Container>
     </section>
   );

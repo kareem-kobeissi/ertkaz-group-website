@@ -5,6 +5,7 @@ import Image from "next/image";
 import { useRef, type CSSProperties } from "react";
 
 import { Container } from "@/components/layout/container";
+import { EditorialLink } from "@/components/ui/editorial-link";
 import { clients, clientsCopy } from "@/data/clients";
 import { gsap, prepareSplitLineMasks, SplitText } from "@/lib/animations/gsap";
 import { useGsapContext } from "@/lib/animations/use-gsap-context";
@@ -61,39 +62,41 @@ export function Clients({ locale }: { locale: Locale }) {
           <h2 id="clients-title" ref={titleRef} className={styles.title}>{copy.directory}</h2>
         </div>
         <ul className={styles.list} data-clients-list aria-label={copy.title}>
-          {clients.map((client) => (
+          {clients.map((client) => {
+            const name = locale === "ar" && client.nameAr ? client.nameAr : client.name;
+            const Tile = client.website ? "a" : "div";
+            return (
             <li className={`${styles.entry}${client.dark ? ` ${styles.dark}` : ""}`} key={client.id} data-client-entry>
-              <a
+              <Tile
                 className={styles.link}
-                href={client.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label={`${copy.visit} ${client.name} (${copy.newTab})`}
-                data-cursor="link"
+                {...(client.website ? { href: client.website, target: "_blank", rel: "noopener noreferrer", "aria-label": `${copy.visit} ${name} (${copy.newTab})`, "data-cursor": "link" } : {})}
                 data-client={client.id}
                 style={{ "--client-logo-width": `${Math.min(client.displayWidth, client.width || client.displayWidth)}px` } as CSSProperties}
               >
                 <span className={styles.visual}>
                   {client.logo ? (
-                    <Image src={client.logo} alt={client.name} width={client.width} height={client.height} className={styles.logo} unoptimized />
+                    <Image src={client.logo} alt="" width={client.width} height={client.height} className={styles.logo} unoptimized />
                   ) : (
                     <span className={styles.textIdentity} dir="ltr">
-                      <span>{client.name}</span>
-                      <span className={styles.profileHandle}>{copy.profileFallback}</span>
+                      <span>{name}</span>
+                      {client.profile && <span className={styles.profileHandle}>{copy.profileFallback}</span>}
                     </span>
                   )}
                 </span>
                 <span className={styles.caption}>
-                  <span className={styles.captionCopy} dir="ltr">
-                    <span>{client.name}</span>
-                    <span className={styles.domain}>{new URL(client.website).hostname.replace(/^www\./, "")}</span>
+                  <span className={styles.captionCopy}>
+                    <span dir="auto">{name}</span>
+                    {client.website && <span className={styles.domain} dir="ltr">{new URL(client.website).hostname.replace(/^www\./, "")}</span>}
                   </span>
-                  <Arrow aria-hidden="true" />
+                  {client.website && <Arrow aria-hidden="true" />}
                 </span>
-              </a>
+              </Tile>
             </li>
-          ))}
+          );})}
         </ul>
+        <div className={styles.mapLink}>
+          <EditorialLink locale={locale} href={`/${locale}/markets/#markets-overview`} label={locale === "ar" ? "استكشف خريطة الأسواق" : "Explore the markets map"} />
+        </div>
       </Container>
     </section>
   );

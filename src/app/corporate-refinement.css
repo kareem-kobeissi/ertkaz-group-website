@@ -60,7 +60,7 @@ html.institutional body .contact-location { grid-column: 1/-1; justify-self: sta
 .enquiry-form textarea { resize: vertical; }
 .enquiry-form label.enquiry-form__consent { display: flex; align-items: start; gap: 0.75rem; margin-top: 1.25rem; }
 .enquiry-form__consent input { width: 18px; height: 18px; margin-top: 3px; accent-color: var(--brand-blue); flex-shrink: 0; }
-.enquiry-form__note { font-size: 0.8125rem; line-height: 1.7; color: var(--ink-muted); margin-block: 1rem; }
+.enquiry-form__consent + .enquiry-form__submit { margin-block-start: 1rem; }
 .enquiry-form__submit { display: inline-flex; align-items: center; gap: 1.5rem; min-height: 44px; border: 1px solid var(--brand-blue); padding: 0.75rem 1rem; color: white; background: var(--brand-blue); font-size: 0.8rem; cursor: pointer; }
 .enquiry-form__submit svg { width: 16px; height: 16px; }
 .enquiry-form__submit:hover { background: var(--brand-navy); }
@@ -131,7 +131,7 @@ html.institutional body .service-detail__pagination a:hover { color: var(--brand
   :root.institutional, :root.institutional:lang(ar) { --space-chapter: 2.25rem; --space-chapter-small: 1.75rem; }
   html.institutional body .wordmark { width: 142px; }
   .nav-service-group summary { min-height: 44px; }
-  html.institutional body .markets-profile__list { grid-column: 1; grid-row: 3; }
+  html.institutional body .markets-profile__list { grid-column: 1; grid-row: 2; }
   .markets-profile__visual { grid-column: 1; grid-row: 4; min-height: 300px; }
   html.institutional body .markets-profile__clarification { grid-row: 5; }
   html.institutional body .contact-section--with-form > .container-site { grid-template-columns: 1fr; gap: 1.5rem; }

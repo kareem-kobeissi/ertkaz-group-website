@@ -3,7 +3,8 @@ import type { Locale } from "@/lib/i18n/config";
 type Client = {
   id: string;
   name: string;
-  website: string;
+  nameAr?: string;
+  website?: string;
   logo: string | null;
   source: string;
   width: number;
@@ -16,6 +17,12 @@ type Client = {
 // Client relationships supplied by ERTKAZ GROUP. Logos are sourced from official sites;
 // an unavailable logo is represented by a plain-text name, never a fabricated mark.
 export const clients: readonly Client[] = [
+  {
+    id: "qig", name: "Qatari Investors Group", nameAr: "مجموعة المستثمرين القطريين",
+    website: "https://www.qatariinvestors.com/ar/", logo: "/images/clients/qig.webp",
+    source: "https://www.qatariinvestors.com/wp-content/themes/QIG/assets/images/site-logo.png",
+    width: 233, height: 195, displayWidth: 118,
+  },
   {
     id: "alfahim", name: "ALFAHIM Group", website: "https://alfahim.com/",
     logo: "/images/clients/alfahim.png",
@@ -69,6 +76,16 @@ export const clients: readonly Client[] = [
     logo: "/images/clients/injaz-development.png",
     source: "https://injazi.com/site/img/logo.png",
     width: 800, height: 400, displayWidth: 230,
+  },
+  {
+    id: "saham-foundation", name: "SAHAM Foundation", nameAr: "مؤسسة سهام",
+    logo: "/images/clients/saham-foundation.webp", source: "Company profile, page 42",
+    width: 520, height: 208, displayWidth: 205,
+  },
+  {
+    id: "interfaith-dialogue-committee", name: "Interfaith Dialogue Committee", nameAr: "هيئة حوار الأديان",
+    logo: "/images/clients/interfaith-dialogue-committee.webp", source: "Company profile, page 42",
+    width: 260, height: 260, displayWidth: 95,
   },
 ];
 

@@ -57,7 +57,6 @@ type ProfileContent = {
   marketsPage: {
     label: string;
     title: string;
-    introduction: string;
     clarification: string;
     markets: Array<{ name: string; type: string; code: string }>;
   };
@@ -172,7 +171,6 @@ export const profileContent: Record<Locale, ProfileContent> = {
     marketsPage: {
       label: "Regional perspective",
       title: "A perspective across five markets and regions.",
-      introduction: "Our regional perspective spans the United Arab Emirates, Oman, the Middle East, Saudi Arabia and Africa.",
       clarification: "Thinking globally. Acting locally.",
       markets: [
         { name: "United Arab Emirates", type: "Country", code: "UAE" },
@@ -414,7 +412,6 @@ export const profileContent: Record<Locale, ProfileContent> = {
     marketsPage: {
       label: "منظور إقليمي",
       title: "منظور يشمل خمسة أسواق ومناطق.",
-      introduction: "يمتد منظورنا الإقليمي عبر الإمارات العربية المتحدة وسلطنة عُمان والشرق الأوسط والمملكة العربية السعودية وأفريقيا.",
       clarification: "نفكر عالمياً ونعمل محلياً.",
       markets: [
         { name: "الإمارات العربية المتحدة", type: "دولة", code: "UAE" },

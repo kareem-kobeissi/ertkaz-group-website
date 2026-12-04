@@ -52,7 +52,9 @@ export function SiteFooter({ locale, showInvitation = true }: SiteFooterProps) {
         <div className="footer-column footer-column--contact" data-footer-reveal>
           <p className="footer-column__label">{copy.footer.contact}</p>
           <div className="footer-contact" dir="ltr">
-            <a href={companyContact.emails.general.href} data-cursor="link">{companyContact.emails.general.label}</a>
+            {Object.values(companyContact.emails).map(email => (
+              <a key={email.href} href={email.href} data-cursor="link">{email.label}</a>
+            ))}
             <a href={companyContact.phones.primary.href} data-cursor="link">{companyContact.phones.primary.label}</a>
             <a href={companyContact.phones.secondary.href} data-cursor="link">{companyContact.phones.secondary.label}</a>
           </div>
