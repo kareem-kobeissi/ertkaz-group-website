@@ -1,34 +1,51 @@
 import type { Locale } from "@/lib/i18n/config";
 import styles from "./markets-map.module.css";
 
-// Positions share the projection of the local Natural Earth basemap:
-// x = (longitude + 24) * 5, y = (44 - latitude) * 5. North stays up in RTL.
-const callouts = [
-  { code: "KSA", x: 345, y: 101, tx: 320, ty: 153 },
-  { code: "UAE", x: 390, y: 101, tx: 429, ty: 78 },
-  { code: "OMN", x: 405, y: 117, tx: 444, ty: 150 },
-];
+// Basemap projection: x = (longitude + 180) * 4, y = (90 - latitude) * 4.
+// Both views share the same geography and are never mirrored for RTL.
+const gulf = [
+  { code: "KSA", x: 900, y: 265, line: "M900 265L877 280H865", left: 21, top: 71, en: "Saudi Arabia", ar: "السعودية" },
+  { code: "UAE", x: 936, y: 265, line: "M936 265L949 223H963", left: 76, top: 21, en: "UAE", ar: "الإمارات" },
+  { code: "OMN", x: 948, y: 278, line: "M948 278L967 294H978", left: 82, top: 81, en: "Oman", ar: "عُمان" },
+] as const;
 
 export function MarketsMap({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
   return (
-    <figure className={styles.atlas}>
-      <svg viewBox="0 0 500 420" aria-hidden="true" focusable="false" direction="ltr">
-        <image href="/images/markets-atlas.svg" width="500" height="420" />
-        <g textAnchor="middle" className={styles.regions} direction={ar ? "rtl" : "ltr"}>
-          <text x="200" y="212">{ar ? "أفريقيا" : "Africa"}</text>
-          <text x="321" y="46">{ar ? "الشرق الأوسط" : "Middle East"}</text>
-        </g>
-        {callouts.map(({ code, x, y, tx, ty }) => (
-          <g key={code} className={styles.callout}>
-            <path d={`M${x} ${y} L${tx} ${ty}`} />
-            <circle cx={x} cy={y} r="2.7" />
-            <rect x={tx - 20} y={ty - 11} width="40" height="22" rx="3" />
-            <text x={tx} y={ty} textAnchor="middle" dy=".35em">{code}</text>
-          </g>
-        ))}
-      </svg>
-      <figcaption><i aria-hidden="true" />{ar ? "الأسواق الوطنية ضمن منظورنا الإقليمي" : "Country markets in our regional perspective"}</figcaption>
+    <figure className={styles.atlas} aria-label={ar ? "خريطة الأسواق والمناطق" : "Map of markets and regions"} data-markets-map>
+      <div className={styles.views}>
+        <div className={styles.panel}>
+          <p className={styles.panelTitle}>{ar ? "خريطة العالم" : "World view"}</p>
+          <div className={styles.world} data-map-view>
+            <svg viewBox="0 0 1440 720" aria-hidden="true" focusable="false" direction="ltr">
+              <image href="/images/markets-atlas.svg" width="1440" height="720" />
+              <path className={styles.line} d="M889 247L1000 209H1086" />
+              <circle className={styles.dot} cx="889" cy="247" r="6" />
+            </svg>
+            <span className={styles.label} data-map-label="AFR" style={{ left: "54%", top: "51%" }} dir={ar ? "rtl" : "ltr"}>{ar ? "أفريقيا" : "Africa"}</span>
+            <span className={styles.label} data-map-label="MENA" style={{ left: "82%", top: "29%" }} dir={ar ? "rtl" : "ltr"}>{ar ? "الشرق الأوسط" : "Middle East"}</span>
+          </div>
+        </div>
+        <div className={styles.panel}>
+          <p className={styles.panelTitle}>{ar ? "شبه الجزيرة العربية · عرض مقرّب" : "Arabian Peninsula · Detail"}</p>
+          <div className={styles.detail} data-map-view>
+            <svg viewBox="820 198 200 118" aria-hidden="true" focusable="false" direction="ltr">
+              <image href="/images/markets-atlas.svg" width="1440" height="720" />
+              {gulf.map(({ code, x, y, line }) => (
+                <g key={code}>
+                  <path className={styles.line} d={line} />
+                  <circle className={styles.dot} cx={x} cy={y} r="1.7" />
+                </g>
+              ))}
+            </svg>
+            {gulf.map(spot => (
+              <span key={spot.code} className={`${styles.label} ${styles.country}`} data-map-label={spot.code}
+                style={{ left: `${spot.left}%`, top: `${spot.top}%` }} dir={ar ? "rtl" : "ltr"}>{spot[locale]}</span>
+            ))}
+          </div>
+        </div>
+      </div>
+      <figcaption><i aria-hidden="true" />{ar ? "اللون السماوي يميّز الأسواق الوطنية المذكورة" : "Cyan highlights the listed country markets"}</figcaption>
     </figure>
   );
 }

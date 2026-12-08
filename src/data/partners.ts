@@ -4,14 +4,14 @@ export type Partner = {
   id: string;
   name: string;
   nameAr: string;
-  href: string;
+  href?: string;
+  logo?: { src: string; width: number; height: number };
   note: Record<Locale, string>;
 };
 
 // Names checked against the organizations' own sites or, for Golden Rock, the
 // London Stock Exchange equity quote supplied by the client. The exchange page
 // identifies the listed company. It is not evidence that the exchange is a partner.
-// The Centre for High Performance Development is not listed here.
 export const partners: readonly Partner[] = [
   {
     id: "abcc",
@@ -32,6 +32,13 @@ export const partners: readonly Partner[] = [
       en: "",
       ar: "",
     },
+  },
+  {
+    id: "chpd",
+    name: "Centre for High Performance Development (CHPD)",
+    nameAr: "مركز تطوير الأداء العالي (CHPD)",
+    logo: { src: "/images/partner-2.jpg", width: 137, height: 96 },
+    note: { en: "", ar: "" },
   },
 ];
 

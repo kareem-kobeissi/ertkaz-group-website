@@ -36,6 +36,7 @@ type SiteCopy = {
       clients: string;
       partners: string;
       markets: string;
+      careers: string;
       contact: string;
     };
   };
@@ -88,7 +89,7 @@ type SiteCopy = {
     homeLabel: string;
     navigationLabel: string;
   };
-  scaffold: Record<Exclude<SitePage, "home" | "clients" | "partners">, {
+  scaffold: Record<Exclude<SitePage, "home" | "clients" | "partners" | "careers">, {
     eyebrow: string;
     title: string;
     description: string;
@@ -104,6 +105,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       partners: "Our Partners",
       services: "Services",
       markets: "Markets",
+      careers: "Careers",
       contact: "Contact",
     },
     header: {
@@ -130,6 +132,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         clients: "Our Clients",
         partners: "Our Partners",
         markets: "Markets",
+        careers: "Careers",
         contact: "Contact Us",
       },
     },
@@ -143,6 +146,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       partners: { title: "Our Partners — ERTKAZ GROUP", description: "Organizations referenced by ERTKAZ GROUP, with links to their own websites." },
       services: { title: "Services — ERTKAZ GROUP", description: "Explore thirteen ERTKAZ GROUP advisory services." },
       markets: { title: "Markets — ERTKAZ GROUP", description: "Explore ERTKAZ GROUP's regional perspective." },
+      careers: { title: "Careers — ERTKAZ GROUP", description: "Submit a job application to ERTKAZ GROUP." },
       contact: { title: "Contact — ERTKAZ GROUP", description: "Contact ERTKAZ GROUP." },
     },
     hero: {
@@ -222,6 +226,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       partners: "شركاؤنا",
       services: "خدماتنا",
       markets: "أسواقنا",
+      careers: "الوظائف",
       contact: "تواصل معنا",
     },
     header: {
@@ -248,6 +253,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         clients: "عملاؤنا",
         partners: "شركاؤنا",
         markets: "الأسواق",
+        careers: "الوظائف",
         contact: "تواصل معنا",
       },
     },
@@ -258,6 +264,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       partners: { title: "شركاؤنا — ERTKAZ GROUP", description: "منظمات أشارت إليها مجموعة ERTKAZ، مع روابط إلى مواقعها الرسمية." },
       services: { title: "خدماتنا — ERTKAZ GROUP", description: "استكشف ثلاث عشرة خدمة استشارية لمجموعة ERTKAZ." },
       markets: { title: "أسواقنا — ERTKAZ GROUP", description: "استكشف منظور مجموعة ERTKAZ الإقليمي." },
+      careers: { title: "الوظائف — ERTKAZ GROUP", description: "قدّم طلب توظيف إلى مجموعة ERTKAZ." },
       contact: { title: "تواصل معنا — ERTKAZ GROUP", description: "تواصل مع مجموعة ERTKAZ." },
     },
     hero: {

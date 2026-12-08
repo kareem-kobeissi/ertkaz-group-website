@@ -19,7 +19,7 @@
 .partners { display: flex; flex-direction: column; padding: clamp(1.5rem,3vw,2.5rem); background: var(--brand-navy-deep); color: var(--brand-white); }
 .partners h2 { color: inherit; }
 .partners .partnerList { flex: 1; margin-top: 1.5rem; }
-.partners .partnerList a { padding-block: 1.15rem; border-color: rgb(217 238 247 / 25%); }
+.partners .partnerList :is(a,.partnerName) { padding-block: 1.15rem; border-color: rgb(217 238 247 / 25%); }
 .partners :global(.editorial-link) { color: white; }
 .partners .partnerList svg { color: var(--brand-cyan); }
 .networkGrid > div > figure { aspect-ratio: 16/10; min-height: 0; }
@@ -43,7 +43,7 @@
 .clientPreview a:focus-visible, .partnerList a:focus-visible, .leadership a:focus-visible { outline: 2px solid var(--brand-cyan); outline-offset: 3px; }
 
 .partnerList { margin: 1.25rem 0; padding: 0; list-style: none; }
-.partnerList a {
+.partnerList :is(a,.partnerName) {
   display: flex;
   min-height: 3.25rem;
   align-items: center;
@@ -55,7 +55,7 @@
   line-height: 1.45;
   text-decoration: none;
 }
-.partnerList li:last-child a { border-bottom: 1px solid var(--line); }
+.partnerList li:last-child :is(a,.partnerName) { border-bottom: 1px solid var(--line); }
 .partnerList svg, .leadershipCopy > a svg { width: 1rem; height: 1rem; flex-shrink: 0; }
 
 .leadership { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); background: var(--brand-navy-deep); color: var(--brand-white); }

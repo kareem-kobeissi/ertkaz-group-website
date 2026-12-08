@@ -1,4 +1,5 @@
 import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import Image from "next/image";
 import { Container } from "@/components/layout/container";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { PhotoHero } from "@/components/sections/photo-hero";
@@ -22,15 +23,17 @@ export function PartnersPage({ locale }: { locale: Locale }) {
           <ul className={styles.list}>
             {partners.map(partner => {
               const name = locale === "ar" ? partner.nameAr : partner.name;
+              const Tile = partner.href ? "a" : "div";
               return <li key={partner.id} data-editorial-reveal>
-                <a className={styles.card} href={partner.href} target="_blank" rel="noopener noreferrer" aria-label={`${copy.visit} ${name} (${copy.newTab})`} data-cursor="link">
+                <Tile className={styles.card} {...(partner.href ? { href: partner.href, target: "_blank", rel: "noopener noreferrer", "aria-label": `${copy.visit} ${name} (${copy.newTab})`, "data-cursor": "link" } : {})}>
                   <span className={styles.identity}>
-                    <span className={styles.source}>{partner.id === "gcg" ? (locale === "ar" ? "صفحة الشركة المدرجة" : "Listed company profile") : (locale === "ar" ? "الموقع الرسمي" : "Official website")}</span>
+                    {partner.href && <span className={styles.source}>{partner.id === "gcg" ? (locale === "ar" ? "صفحة الشركة المدرجة" : "Listed company profile") : (locale === "ar" ? "الموقع الرسمي" : "Official website")}</span>}
                     <span className={styles.name} dir={partner.id === "gcg" ? "ltr" : undefined}>{name}</span>
-                    <span className={styles.domain} dir="ltr">{new URL(partner.href).hostname.replace(/^www\./, "")}</span>
+                    {partner.href && <span className={styles.domain} dir="ltr">{new URL(partner.href).hostname.replace(/^www\./, "")}</span>}
                   </span>
-                  <span className={styles.arrow}><Arrow aria-hidden="true" /></span>
-                </a>
+                  {partner.logo && <Image {...partner.logo} alt="" className={styles.logo} unoptimized />}
+                  {partner.href && <span className={styles.arrow}><Arrow aria-hidden="true" /></span>}
+                </Tile>
               </li>;
             })}
           </ul>

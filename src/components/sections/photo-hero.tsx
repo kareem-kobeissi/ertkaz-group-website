@@ -12,7 +12,7 @@ import { useGsapContext } from "@/lib/animations/use-gsap-context";
 import type { Locale } from "@/lib/i18n/config";
 import styles from "./photo-hero.module.css";
 
-type PhotoHeroProps = { locale: Locale; id: string; title: ReactNode; image: EditorialImage; metric: DirectoryMetric; target: string; titleLabel?: string; desktopSources?: string };
+type PhotoHeroProps = { locale: Locale; id: string; title: ReactNode; image: EditorialImage; metric?: DirectoryMetric; target: string; titleLabel?: string; desktopSources?: string };
 export function PhotoHero({ locale, id, title, image, metric, target, titleLabel, desktopSources }: PhotoHeroProps) {
   const scope = useRef<HTMLElement>(null), heading = useRef<HTMLHeadingElement>(null);
   useGsapContext(() => {
@@ -45,7 +45,7 @@ export function PhotoHero({ locale, id, title, image, metric, target, titleLabel
       <div className={styles.copy} dir={locale === "ar" ? "rtl" : "ltr"} data-photo-copy>
         <PageTitle ref={heading} id={`${id}-title`} className={styles.title} aria-label={titleLabel} data-hero-title>{title}</PageTitle>
       </div>
-      <AnimatedCount {...metric} className={styles.metric} />
+      {metric && <AnimatedCount {...metric} className={styles.metric} />}
     </Container>
     <a className={styles.scroll} href={target} aria-label={locale === "ar" ? "انتقل إلى محتوى الصفحة" : "Explore this page"}><ArrowDown aria-hidden="true" /></a>
   </section>;

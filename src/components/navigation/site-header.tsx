@@ -46,7 +46,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
   const [hash, setHash] = useState("");
   const [activePath, setActivePath] = useState(pathname);
   const [groupOverride, setGroupOverride] = useState<{ path: string; open: Record<string, boolean> } | null>(null);
-  const hasPhotographicHero = /^\/(en|ar)(?:\/(about|clients|markets|contact|partners|services)(?:\/[^/]+)?)?\/?$/.test(pathname);
+  const hasPhotographicHero = /^\/(en|ar)(?:\/(about|clients|markets|contact|partners|services|careers)(?:\/[^/]+)?)?\/?$/.test(pathname);
   const copy = siteCopy[locale];
   const sections = copy.header.sections;
   const profile = profileContent[locale];
@@ -87,6 +87,7 @@ export function SiteHeader({ locale }: { locale: Locale }) {
     { id: "clients", kind: "link", label: sections.clients, href: localizedPath(locale, "clients") },
     { id: "partners", kind: "link", label: sections.partners, href: localizedPath(locale, "partners") },
     { id: "markets", kind: "link", label: sections.markets, href: localizedPath(locale, "markets") },
+    { id: "careers", kind: "link", label: sections.careers, href: localizedPath(locale, "careers") },
     { id: "contact", kind: "link", label: sections.contact, href: localizedPath(locale, "contact") },
   ];
 

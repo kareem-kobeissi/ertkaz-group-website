@@ -43,10 +43,10 @@ export function HomeNetwork({ locale }: { locale: Locale }) {
                 const name = locale === "ar" ? partner.nameAr : partner.name;
                 return (
                   <li key={partner.id}>
-                    <a href={partner.href} target="_blank" rel="noopener noreferrer" dir={partner.id === "gcg" ? "ltr" : undefined} data-cursor="link">
+                    {partner.href ? <a href={partner.href} target="_blank" rel="noopener noreferrer" dir={partner.id === "gcg" ? "ltr" : undefined} data-cursor="link">
                       <span>{name}</span>
                       <Arrow aria-hidden="true" />
-                    </a>
+                    </a> : <span className={styles.partnerName}>{name}</span>}
                   </li>
                 );
               })}

@@ -52,6 +52,8 @@ export function ProfileMarketsPage({ locale }: { locale: Locale }) {
       <Container className="markets-profile__layout">
         <h2 id="markets-profile-title" ref={titleRef} className="markets-profile__title">{locale === "ar" ? "الأسواق والمناطق" : "Markets & regions"}</h2>
 
+        <MarketsMap locale={locale} />
+
         <div className="markets-profile__list">
           {copy.markets.map((market) => (
             <div className="markets-profile__row" key={market.name} data-market-row>
@@ -62,7 +64,6 @@ export function ProfileMarketsPage({ locale }: { locale: Locale }) {
           ))}
         </div>
 
-        <MarketsMap locale={locale} />
       </Container>
     </section>
   );
