@@ -1,4 +1,4 @@
-import { ArrowUp, ArrowUpLeft, ArrowUpRight } from "lucide-react";
+import { ArrowUpLeft, ArrowUpRight } from "lucide-react";
 import { SiteLink as Link } from "@/components/ui/site-link";
 
 import { ErtkazLogo } from "@/components/brand/ertkaz-logo";
@@ -29,22 +29,14 @@ export function SiteFooter({ locale, showInvitation = true }: SiteFooterProps) {
         </div> : null}
 
         <div className="footer-brand" data-footer-reveal>
-          <div className={styles.brandSignature}>
-            <Link
-              className="footer-wordmark"
-              href={localizedPath(locale, "home")}
-              aria-label={copy.footer.homeLabel}
-              data-cursor="link"
-            >
-              <ErtkazLogo className="footer-wordmark__image" />
-            </Link>
-            <a className={styles.credit} href="https://www.instagram.com/devora.lb/" lang="en" dir="ltr"
-              target="_blank" rel="noopener noreferrer" data-cursor="link">
-              <span>Powered by</span>
-              <strong>Devora</strong>
-              <ArrowUpRight size={12} aria-hidden="true" />
-            </a>
-          </div>
+          <Link
+            className="footer-wordmark"
+            href={localizedPath(locale, "home")}
+            aria-label={copy.footer.homeLabel}
+            data-cursor="link"
+          >
+            <ErtkazLogo className="footer-wordmark__image" />
+          </Link>
         </div>
 
         <div className="footer-column footer-column--navigation" data-footer-reveal>
@@ -79,17 +71,13 @@ export function SiteFooter({ locale, showInvitation = true }: SiteFooterProps) {
           ))}
         </div>
 
-        <div className="footer-bottom" data-footer-reveal>
+        <div className={`footer-bottom ${styles.bottom}`}>
           <p>© {currentYear} {copy.footer.copyright}</p>
-          <a
-            className="back-to-top"
-            href="#top"
-            aria-label={copy.footer.backToTop}
-            data-scroll-top
-            data-cursor="link"
-          >
-            <span>{copy.footer.backToTop}</span>
-            <ArrowUp aria-hidden="true" />
+          <a className={styles.credit} href="https://www.instagram.com/devora.lb/" lang="en" dir="ltr"
+            target="_blank" rel="noopener noreferrer" data-cursor="link">
+            <span>Powered by</span>
+            <strong>Devora</strong>
+            <ArrowUpRight size={12} aria-hidden="true" />
           </a>
         </div>
       </Container>

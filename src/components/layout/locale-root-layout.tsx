@@ -2,9 +2,11 @@ import { GeistSans } from "geist/font/sans";
 import type { PropsWithChildren } from "react";
 
 import { CustomCursor } from "@/components/cursor/custom-cursor";
+import { FloatingBackToTop } from "@/components/layout/floating-back-to-top";
 import { SiteIntro } from "@/components/layout/site-entry";
 import { SiteHeader } from "@/components/navigation/site-header";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll-provider";
+import { siteCopy } from "@/content/site-copy";
 import { localeConfig, type Locale } from "@/lib/i18n/config";
 
 import "@fontsource-variable/source-serif-4";
@@ -26,7 +28,10 @@ export function LocaleRootLayout({ locale, children }: LocaleRootLayoutProps) {
         <SiteIntro locale={locale} />
         <SmoothScrollProvider>
           <SiteHeader locale={locale} />
-          <div className="page-canvas">{children}</div>
+          <div className="page-canvas">
+            {children}
+            <FloatingBackToTop label={siteCopy[locale].footer.backToTop} />
+          </div>
           <CustomCursor />
         </SmoothScrollProvider>
       </body>

@@ -1,9 +1,8 @@
-.brandSignature {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: .3rem;
-  min-width: 0;
+.bottom:global(.footer-bottom) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: .75rem;
 }
 
 .credit {
