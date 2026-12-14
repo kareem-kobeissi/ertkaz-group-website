@@ -29,14 +29,22 @@ export function SiteFooter({ locale, showInvitation = true }: SiteFooterProps) {
         </div> : null}
 
         <div className="footer-brand" data-footer-reveal>
-          <Link
-            className="footer-wordmark"
-            href={localizedPath(locale, "home")}
-            aria-label={copy.footer.homeLabel}
-            data-cursor="link"
-          >
-            <ErtkazLogo className="footer-wordmark__image" />
-          </Link>
+          <div className={styles.brandSignature}>
+            <Link
+              className="footer-wordmark"
+              href={localizedPath(locale, "home")}
+              aria-label={copy.footer.homeLabel}
+              data-cursor="link"
+            >
+              <ErtkazLogo className="footer-wordmark__image" />
+            </Link>
+            <a className={styles.credit} href="https://www.instagram.com/devora.lb/" lang="en" dir="ltr"
+              target="_blank" rel="noopener noreferrer" data-cursor="link">
+              <span>Powered by</span>
+              <strong>Devora</strong>
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          </div>
         </div>
 
         <div className="footer-column footer-column--navigation" data-footer-reveal>
@@ -72,15 +80,7 @@ export function SiteFooter({ locale, showInvitation = true }: SiteFooterProps) {
         </div>
 
         <div className="footer-bottom" data-footer-reveal>
-          <div className={styles.signature}>
-            <p>© {currentYear} {copy.footer.copyright}</p>
-            <a className={styles.credit} href="https://www.instagram.com/devora.lb/" lang="en" dir="ltr"
-              target="_blank" rel="noopener noreferrer" data-cursor="link">
-              <span>Powered by</span>
-              <strong>Devora</strong>
-              <ArrowUpRight size={12} aria-hidden="true" />
-            </a>
-          </div>
+          <p>© {currentYear} {copy.footer.copyright}</p>
           <a
             className="back-to-top"
             href="#top"
