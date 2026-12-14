@@ -54,12 +54,6 @@ type ProfileContent = {
     introduction: string;
     groups: Record<ServiceGroupKey, { label: string; description: string }>;
   };
-  marketsPage: {
-    label: string;
-    title: string;
-    clarification: string;
-    markets: Array<{ name: string; type: string; code: string }>;
-  };
   homeHighlights: {
     label: string;
     title: string;
@@ -168,18 +162,6 @@ export const profileContent: Record<Locale, ProfileContent> = {
         technology: { label: "Technology and people", description: "Information technology and human-capital development." },
       },
     },
-    marketsPage: {
-      label: "Regional perspective",
-      title: "A perspective across five markets and regions.",
-      clarification: "Thinking globally. Acting locally.",
-      markets: [
-        { name: "United Arab Emirates", type: "Country", code: "UAE" },
-        { name: "Oman", type: "Country", code: "OMN" },
-        { name: "Middle East", type: "Region", code: "MENA" },
-        { name: "Saudi Arabia", type: "Country", code: "KSA" },
-        { name: "Africa", type: "Region", code: "AFR" },
-      ],
-    },
     homeHighlights: {
       label: "Mission / Vision / Values",
       title: "Focused on thoughtful decisions, enduring relationships and practical value.",
@@ -188,7 +170,7 @@ export const profileContent: Record<Locale, ProfileContent> = {
     },
     homeMarkets: {
       label: "Regional markets",
-      title: "UAE · Oman · Middle East · Saudi Arabia · Africa",
+      title: "Africa · Middle East · Europe",
       note: "Thinking globally. Acting locally.",
     },
     services: [
@@ -409,18 +391,6 @@ export const profileContent: Record<Locale, ProfileContent> = {
         technology: { label: "التقنية والأفراد", description: "تقنية المعلومات وتنمية رأس المال البشري." },
       },
     },
-    marketsPage: {
-      label: "منظور إقليمي",
-      title: "منظور يشمل خمسة أسواق ومناطق.",
-      clarification: "نفكر عالمياً ونعمل محلياً.",
-      markets: [
-        { name: "الإمارات العربية المتحدة", type: "دولة", code: "UAE" },
-        { name: "سلطنة عُمان", type: "دولة", code: "OMN" },
-        { name: "الشرق الأوسط", type: "منطقة", code: "MENA" },
-        { name: "المملكة العربية السعودية", type: "دولة", code: "KSA" },
-        { name: "أفريقيا", type: "منطقة", code: "AFR" },
-      ],
-    },
     homeHighlights: {
       label: "الرسالة / الرؤية / القيم",
       title: "تركيز على القرارات المدروسة والعلاقات المستدامة والقيمة العملية.",
@@ -429,7 +399,7 @@ export const profileContent: Record<Locale, ProfileContent> = {
     },
     homeMarkets: {
       label: "الأسواق الإقليمية",
-      title: "الإمارات · عُمان · الشرق الأوسط · السعودية · أفريقيا",
+      title: "أفريقيا · الشرق الأوسط · أوروبا",
       note: "نفكر عالمياً ونعمل محلياً.",
     },
     services: [

@@ -1,90 +1,107 @@
-import { profileContent } from "@/content/profile-content";
-import { companyContact } from "@/data/company-contact";
+"use client";
+
+import { useId, useState } from "react";
+import { atlasPoints, marketRegions, type AtlasPoint } from "@/data/market-geography";
 import type { Locale } from "@/lib/i18n/config";
 import styles from "./markets-map.module.css";
 
-// The basemap uses an equirectangular projection (4 SVG units per degree).
-// Country points are in-country label anchors; office points identify cities, not buildings.
-const detail = { x: 815, y: 195, w: 198, h: 124 };
-const detailViewBox = [detail.x, detail.y, detail.w, detail.h].join(" ");
-const countries = {
-  KSA: { lon: 45, lat: 23.8, label: [19, 53], short: { en: "Saudi Arabia", ar: "السعودية" } },
-  UAE: { lon: 53.9, lat: 23.5, label: [44, 81], short: { en: "UAE", ar: "الإمارات" } },
-  OMN: { lon: 57.1, lat: 20.4, label: [84, 81], short: { en: "Oman", ar: "عُمان" } },
-} as const;
-const cities = {
-  beirut: { lon: 35.50, lat: 33.89, label: [24, 12], short: { en: "Beirut, Lebanon", ar: "بيروت، لبنان" } },
-  dubai: { lon: 55.27, lat: 25.20, label: [78, 28], short: { en: "Dubai, UAE", ar: "دبي، الإمارات" } },
-} as const;
+const worldBounds = [-180, -90, 180, 90] as const;
+type View = "world" | (typeof marketRegions)[number]["id"];
 
-function leader(lon: number, lat: number, [left, top]: readonly [number, number]) {
-  const x = (lon + 180) * 4, y = (90 - lat) * 4;
-  const endX = detail.x + left / 100 * detail.w, endY = detail.y + top / 100 * detail.h;
-  return { x, y, path: `M${x} ${y} L${(x + endX) / 2} ${endY} H${endX}` };
+// The existing Natural Earth basemap is equirectangular, at four units per degree.
+const toX = (longitude: number) => (longitude + 180) * 4;
+const toY = (latitude: number) => (90 - latitude) * 4;
+
+function locationName(point: AtlasPoint, locale: Locale) {
+  return point.city ? `${point.city[locale]}${locale === "ar" ? "، " : ", "}${point.name[locale]}` : point.name[locale];
 }
 
 export function MarketsMap({ locale }: { locale: Locale }) {
+  const [view, setView] = useState<View>("africa");
+  const [selectedId, setSelectedId] = useState<string>();
+  const panelId = useId();
   const ar = locale === "ar";
-  const directory = profileContent[locale].marketsPage.markets;
-  const englishOrArabic = ar ? "rtl" : "ltr";
-  const points = [
-    ...directory.flatMap(({ code, name }) => {
-      if (code !== "KSA" && code !== "UAE" && code !== "OMN") return [];
-      return [{ ...countries[code], code, name, href: null }];
-    }),
-    ...companyContact.offices.map(office => ({
-      ...cities[office.id], code: office.marker, name: office.label[locale],
-      href: `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(office.mapQuery)}`,
-    })),
-  ];
-  const regions = directory.filter(({ code }) => code === "AFR" || code === "MENA");
+  const region = marketRegions.find(({ id }) => id === view);
+  const points = region ? atlasPoints.filter(point => point.region === region.id) : atlasPoints;
+  const selected = points.find(point => point.id === selectedId);
+  const [west, south, east, north] = region?.bounds ?? worldBounds;
+  const width = toX(east) - toX(west);
+  const height = toY(south) - toY(north);
+  const viewBox = `${toX(west)} ${toY(north)} ${width} ${height}`;
+  const regionLabel = region?.label[locale] ?? (ar ? "العالم" : "World");
+  const selectPrompt = ar ? "اختر موقعًا على الخريطة أو من القائمة." : "Select a location on the map or in the list.";
+  const officeLabel = ar ? "مكتب ارتكاز" : "ERTKAZ office";
+
+  function changeView(next: View) {
+    setView(next);
+    setSelectedId(undefined);
+  }
 
   return (
     <figure className={styles.atlas} aria-label={ar ? "خريطة الأسواق والمكاتب" : "Map of markets and offices"} data-markets-map>
-      <figcaption className={styles.key}>
-        <span><i className={styles.marketSwatch} aria-hidden="true" />{ar ? "أسواق على مستوى الدولة" : "Country markets"}</span>
-        <span><i className={styles.officeSwatch} aria-hidden="true" />{ar ? "مكاتب ارتكاز" : "ERTKAZ offices"}</span>
+      <figcaption className={styles.toolbar}>
+        <div className={styles.filters} role="group" aria-label={ar ? "عرض الخريطة حسب القارّة" : "Map view by continent"}>
+          {marketRegions.map(({ id, label }) => (
+            <button key={id} type="button" aria-pressed={view === id} aria-controls={panelId} onClick={() => changeView(id)}>{label[locale]}</button>
+          ))}
+          <button type="button" aria-pressed={view === "world"} aria-controls={panelId} onClick={() => changeView("world")}>
+            {ar ? "العالم" : "World"}
+          </button>
+        </div>
+        <div className={styles.key}>
+          <span><i className={styles.marketMark} aria-hidden="true" />{ar ? "سوق أو مدينة" : "Market or city"}</span>
+          <span><i className={styles.officeMark} aria-hidden="true" />{ar ? "مكاتب ارتكاز" : "ERTKAZ offices"}</span>
+        </div>
       </figcaption>
-      <div className={styles.views}>
-        <div className={styles.panel}>
-          <p className={styles.panelTitle}>{ar ? "البلدان ومواقع المكاتب" : "Countries & office locations"}</p>
-          <div className={styles.detail} data-map-view>
-            <svg viewBox={detailViewBox} aria-hidden="true" focusable="false">
+      <div id={panelId} className={`${styles.view} ${region ? "" : styles.worldView}`}>
+        <div className={styles.mapColumn}>
+          <div className={styles.map} style={{ aspectRatio: `${width} / ${height}` }} data-map-view={view}>
+            <svg viewBox={viewBox} aria-hidden="true" focusable="false">
               <image href="/images/markets-atlas.svg" width="1440" height="720" />
-              {points.map(({ code, lon, lat, label, href }) => {
-                const { x, y, path } = leader(lon, lat, label);
-                return <g key={code}>
-                  <path className={styles.line} d={path} />
-                  {href
-                    ? <path className={styles.officePin} d={`M${x} ${y - 2.4}l2.4 2.4 -2.4 2.4 -2.4 -2.4Z`} />
-                    : <circle className={styles.marketPin} cx={x} cy={y} r="1.4" />}
-                </g>;
-              })}
+              {!region && points.map(({ id, coordinates: [lon, lat], officeQuery }) => (
+                <circle key={id} cx={toX(lon)} cy={toY(lat)} r="4" className={officeQuery ? styles.worldOffice : styles.worldMarket} />
+              ))}
             </svg>
-            {points.map(({ code, label: [left, top], short, name, href }) => {
-              const style = { left: `${left}%`, top: `${top}%` };
-              return href
-                ? <a key={code} className={`${styles.label} ${styles.office}`} style={style} dir={englishOrArabic}
-                    data-map-label={code} href={href} aria-label={ar ? `${name} — خرائط Google` : `${name} — Google Maps`}>
-                    {short[locale]}
-                  </a>
-                : <span key={code} className={`${styles.label} ${styles.country}`} style={style} dir={englishOrArabic}
-                    data-map-label={code} title={name}>{short[locale]}</span>;
+            {region && points.map(point => {
+              const [lon, lat] = point.coordinates;
+              const left = (toX(lon) - toX(west)) / width * 100;
+              const top = (toY(lat) - toY(north)) / height * 100;
+              const isSelected = selected?.id === point.id;
+              return (
+                <button key={point.id} type="button" className={styles.pin} style={{ left: `${left}%`, top: `${top}%` }}
+                  data-map-pin={point.id} aria-pressed={isSelected} onClick={() => setSelectedId(point.id)}
+                  title={locationName(point, locale)} aria-label={`${locationName(point, locale)}${point.officeQuery ? ` — ${officeLabel}` : ""}`}>
+                  <i className={point.officeQuery ? styles.officeMark : styles.marketMark} aria-hidden="true" />
+                </button>
+              );
             })}
           </div>
-        </div>
-        <div className={styles.panel}>
-          <p className={styles.panelTitle}>{ar ? "المناطق على خريطة العالم" : "Regions on the world map"}</p>
-          <div className={styles.world} data-map-view>
-            <svg viewBox="0 0 1440 720" aria-hidden="true" focusable="false">
-              <image href="/images/markets-atlas.svg" width="1440" height="720" />
-              <rect className={styles.extent} x={detail.x} y={detail.y} width={detail.w} height={detail.h} />
-              <path className={styles.line} d={`M${detail.x + detail.w} ${detail.y}l46 -42h100`} />
-            </svg>
-            {regions.map(({ code, name }) => <span key={code} data-map-label={code} dir={englishOrArabic}
-              className={styles.label} style={code === "AFR" ? { left: "54%", top: "50%" } : { left: "81%", top: "21%" }}>{name}</span>)}
+          <div className={styles.selection}>
+            <span role="status">{selected
+              ? <strong>{locationName(selected, locale)}{selected.officeQuery ? ` — ${officeLabel}` : ""}</strong>
+              : region ? selectPrompt : (ar ? "اختر قارّة لعرض المواقع فيها." : "Choose a continent to explore its locations.")}</span>
+            {selected?.officeQuery && <a href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(selected.officeQuery)}`}>
+              {ar ? "عرض عنوان المكتب" : "View office address"}
+            </a>}
           </div>
         </div>
+        {region && <div className={styles.directory}>
+          <h3>{regionLabel}</h3>
+          <ul>
+            {points.map(point => (
+              <li key={point.id}>
+                <button type="button" data-map-label={point.id} aria-pressed={selected?.id === point.id} onClick={() => setSelectedId(point.id)}>
+                  <i className={point.officeQuery ? styles.officeMark : styles.marketMark} aria-hidden="true" />
+                  <span>
+                    <strong>{point.city?.[locale] ?? point.name[locale]}</strong>
+                    {point.city && <small>{point.name[locale]}{point.officeQuery ? ` · ${officeLabel}` : ""}</small>}
+                    {point.note && <small>{point.note[locale]}</small>}
+                  </span>
+                </button>
+              </li>
+            ))}
+          </ul>
+        </div>}
       </div>
     </figure>
   );

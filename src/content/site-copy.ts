@@ -332,7 +332,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     scaffold: {
       about: { eyebrow: "من نحن", title: "عن ERTKAZ", description: "تموضعنا ورسالتنا ورؤيتنا وقيمنا ومنظورنا القطاعي." },
       services: { eyebrow: "دليل الاستشارات", title: "خدماتنا", description: "ثلاث عشرة خدمة استشارية ضمن دليل مركز باللغتين." },
-      markets: { eyebrow: "منظور إقليمي", title: "أسواقنا", description: "نظرة عالمية ترتكز على فهم محلي عبر خمسة أسواق ومناطق مسماة." },
+      markets: { eyebrow: "منظور إقليمي", title: "أسواقنا", description: "استكشف أسواقنا في أفريقيا والشرق الأوسط وأوروبا." },
       contact: { eyebrow: "ابدأ محادثة", title: "تواصل معنا", description: "تحدث مع مجموعة ERTKAZ حول متطلباتك." },
     },
   },

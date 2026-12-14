@@ -1,6 +1,7 @@
 import { profileContent, type ServiceGroupKey } from "@/content/profile-content";
 import { clients } from "@/data/clients";
 import { companyContact } from "@/data/company-contact";
+import { countryMarketCount } from "@/data/market-geography";
 import { partners } from "@/data/partners";
 import { locales, type Locale } from "@/lib/i18n/config";
 
@@ -23,7 +24,7 @@ export function directoryMetrics(locale: Locale) {
   return {
     services: { value: profile.services.length, label: locale === "ar" ? "خدمات استشارية" : "Advisory services" },
     areas: { value: Object.keys(profile.servicesPage.groups).length, label: locale === "ar" ? "مجالات استشارية" : "Areas of expertise" },
-    markets: { value: profile.marketsPage.markets.length, label: locale === "ar" ? "أسواق ومناطق" : "Markets & regions" },
+    markets: { value: countryMarketCount, label: locale === "ar" ? "سوقًا" : "Country markets" },
     clients: { value: clients.length, label: locale === "ar" ? "عملاؤنا" : "Our clients" },
     partners: { value: partners.length, label: locale === "ar" ? "شركاؤنا" : "Our partners" },
     languages: { value: locales.length, label: locale === "ar" ? "لغتان للموقع" : "Website languages" },
