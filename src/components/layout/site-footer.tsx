@@ -6,6 +6,7 @@ import { Container } from "@/components/layout/container";
 import { siteCopy } from "@/content/site-copy";
 import { companyContact } from "@/data/company-contact";
 import { localizedPath, navigationPages, type Locale } from "@/lib/i18n/config";
+import styles from "./site-footer.module.css";
 
 type SiteFooterProps = {
   locale: Locale;
@@ -71,7 +72,15 @@ export function SiteFooter({ locale, showInvitation = true }: SiteFooterProps) {
         </div>
 
         <div className="footer-bottom" data-footer-reveal>
-          <p>© {currentYear} {copy.footer.copyright}</p>
+          <div className={styles.signature}>
+            <p>© {currentYear} {copy.footer.copyright}</p>
+            <a className={styles.credit} href="https://www.instagram.com/devora.lb/" lang="en" dir="ltr"
+              target="_blank" rel="noopener noreferrer" data-cursor="link">
+              <span>Powered by</span>
+              <strong>Devora</strong>
+              <ArrowUpRight size={12} aria-hidden="true" />
+            </a>
+          </div>
           <a
             className="back-to-top"
             href="#top"
