@@ -1,0 +1,14 @@
+.intro,.offerings,.approach,.contact { padding-block: clamp(4rem, 8vw, 8rem); }
+.intro,.approach { background: var(--brand-white); color: var(--brand-navy-deep); }
+.introLayout { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(2rem,6vw,6rem); align-items: start; }
+.intro h2,.approach h2,.contact h2 { margin: 0; font-family: var(--font-display); font-size: clamp(2.5rem,5vw,5rem); line-height: 1.2; }
+.intro p,.row p,.steps p { margin: 0; font-size: clamp(1rem,1.2vw,1.2rem); line-height: 1.8; }
+.offerings,.contact { background: var(--brand-navy-deep); color: white; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; padding-block: clamp(2rem,4vw,4rem); border-block-start: 1px solid #496477; }
+.row:last-child { border-block-end: 1px solid #496477; }
+.row h2 { margin: 0; font-family: var(--font-display); font-size: clamp(1.8rem,3vw,3rem); line-height: 1.25; }
+.steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 2rem; margin-top: 3rem; }
+.steps article { border-block-start: 1px solid #b8c6ce; padding-top: 1.5rem; }
+.steps h3 { font-family: var(--font-display); font-size: 1.8rem; }
+.contact h2 { margin-bottom: 2rem; }
+@media(max-width:767px) { .introLayout,.row,.steps { grid-template-columns: 1fr; } .row { gap: 1rem; } }

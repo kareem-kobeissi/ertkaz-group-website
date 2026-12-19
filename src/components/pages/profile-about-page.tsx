@@ -2,6 +2,7 @@
 
 import { useRef } from "react";
 import { MetricImage } from "@/components/ui/metric-image";
+import { CompanyExpansion } from "@/components/sections/company-expansion";
 import { directoryMetrics, editorialImages } from "@/data/editorial-visuals";
 
 import { Container } from "@/components/layout/container";
@@ -181,20 +182,15 @@ export function ProfileAboutPage({ locale }: { locale: Locale }) {
 
       <section id="sectors" className="profile-sectors" data-profile-section aria-labelledby="profile-sectors-title">
         <Container>
-          <div className="profile-sectors__heading">
-            <div>
-              <h2 id="profile-sectors-title" data-profile-reveal>{locale === "ar" ? "القطاعات" : "Sectors"}</h2>
-            </div>
-          </div>
+          <div className="profile-sectors__heading"><div>
+            <h2 id="profile-sectors-title" data-profile-reveal>{locale === "ar" ? "القطاعات" : "Sectors"}</h2>
+          </div></div>
           <div className="profile-sectors__list">
-            {copy.sectors.map((sector) => (
-              <div className="profile-sectors__row" key={sector} data-sector-row>
-                <p>{sector}</p>
-              </div>
-            ))}
+            {copy.sectors.map((sector) => <div className="profile-sectors__row" key={sector} data-sector-row><p>{sector}</p></div>)}
           </div>
         </Container>
       </section>
+      <CompanyExpansion locale={locale} />
 
     </div>
   );

@@ -6,7 +6,7 @@ import { RouteIntro } from "@/components/pages/route-intro";
 import { ImageChapter } from "@/components/sections/image-chapter";
 import type { Locale, SitePage } from "@/lib/i18n/config";
 
-type DetailPage = Exclude<SitePage, "home" | "contact" | "clients" | "partners" | "careers">;
+type DetailPage = Exclude<SitePage, "home" | "contact" | "clients" | "partners" | "careers" | "digital">;
 
 export function LocalizedRoutePage({ locale, page }: { locale: Locale; page: DetailPage }) {
   return (

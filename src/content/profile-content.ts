@@ -170,7 +170,7 @@ export const profileContent: Record<Locale, ProfileContent> = {
     },
     homeMarkets: {
       label: "Regional markets",
-      title: "Africa · Middle East · Europe",
+      title: "Africa · Asia · Europe · Americas",
       note: "Thinking globally. Acting locally.",
     },
     services: [
@@ -399,7 +399,7 @@ export const profileContent: Record<Locale, ProfileContent> = {
     },
     homeMarkets: {
       label: "الأسواق الإقليمية",
-      title: "أفريقيا · الشرق الأوسط · أوروبا",
+      title: "أفريقيا · آسيا · أوروبا · الأمريكيتان",
       note: "نفكر عالمياً ونعمل محلياً.",
     },
     services: [

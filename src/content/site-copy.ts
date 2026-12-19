@@ -89,7 +89,7 @@ type SiteCopy = {
     homeLabel: string;
     navigationLabel: string;
   };
-  scaffold: Record<Exclude<SitePage, "home" | "clients" | "partners" | "careers">, {
+  scaffold: Record<Exclude<SitePage, "home" | "clients" | "partners" | "careers" | "digital">, {
     eyebrow: string;
     title: string;
     description: string;
@@ -104,6 +104,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       clients: "Our Clients",
       partners: "Our Partners",
       services: "Services",
+      digital: "Digital Solutions",
       markets: "Markets",
       careers: "Careers",
       contact: "Contact",
@@ -145,6 +146,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       clients: { title: "Our Clients — ERTKAZ GROUP", description: "Explore a selection of ERTKAZ GROUP's clients and their official websites." },
       partners: { title: "Our Partners — ERTKAZ GROUP", description: "Organizations referenced by ERTKAZ GROUP, with links to their own websites." },
       services: { title: "Services — ERTKAZ GROUP", description: "Explore thirteen ERTKAZ GROUP advisory services." },
+      digital: { title: "Digital Solutions — ERTKAZ GROUP", description: "Explore websites, enterprise systems and digital infrastructure solutions." },
       markets: { title: "Markets — ERTKAZ GROUP", description: "Explore ERTKAZ GROUP's regional perspective." },
       careers: { title: "Careers — ERTKAZ GROUP", description: "Submit a job application to ERTKAZ GROUP." },
       contact: { title: "Contact — ERTKAZ GROUP", description: "Contact ERTKAZ GROUP." },
@@ -214,7 +216,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     scaffold: {
       about: { eyebrow: "Who we are", title: "About ERTKAZ", description: "Our positioning, mission, vision, values and sector perspective." },
       services: { eyebrow: "Advisory index", title: "Our Services", description: "Thirteen advisory services presented in a focused bilingual index." },
-      markets: { eyebrow: "Regional perspective", title: "Our Markets", description: "A global outlook grounded in local understanding across five named markets and regions." },
+      markets: { eyebrow: "Regional perspective", title: "Our Markets", description: "Explore our markets across Africa, Asia, Europe and the Americas." },
       contact: { eyebrow: "Start a conversation", title: "Contact", description: "Speak with ERTKAZ GROUP about your requirements." },
     },
   },
@@ -225,6 +227,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       clients: "عملاؤنا",
       partners: "شركاؤنا",
       services: "خدماتنا",
+      digital: "الحلول الرقمية",
       markets: "أسواقنا",
       careers: "الوظائف",
       contact: "تواصل معنا",
@@ -263,6 +266,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
       clients: { title: "عملاؤنا — ERTKAZ GROUP", description: "تعرّف إلى نخبة من عملاء مجموعة ERTKAZ واستكشف مواقعهم الرسمية." },
       partners: { title: "شركاؤنا — ERTKAZ GROUP", description: "منظمات أشارت إليها مجموعة ERTKAZ، مع روابط إلى مواقعها الرسمية." },
       services: { title: "خدماتنا — ERTKAZ GROUP", description: "استكشف ثلاث عشرة خدمة استشارية لمجموعة ERTKAZ." },
+      digital: { title: "الحلول الرقمية — ERTKAZ GROUP", description: "استكشف المواقع والأنظمة المؤسسية والبنية التحتية الرقمية." },
       markets: { title: "أسواقنا — ERTKAZ GROUP", description: "استكشف منظور مجموعة ERTKAZ الإقليمي." },
       careers: { title: "الوظائف — ERTKAZ GROUP", description: "قدّم طلب توظيف إلى مجموعة ERTKAZ." },
       contact: { title: "تواصل معنا — ERTKAZ GROUP", description: "تواصل مع مجموعة ERTKAZ." },
@@ -332,7 +336,7 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     scaffold: {
       about: { eyebrow: "من نحن", title: "عن ERTKAZ", description: "تموضعنا ورسالتنا ورؤيتنا وقيمنا ومنظورنا القطاعي." },
       services: { eyebrow: "دليل الاستشارات", title: "خدماتنا", description: "ثلاث عشرة خدمة استشارية ضمن دليل مركز باللغتين." },
-      markets: { eyebrow: "منظور إقليمي", title: "أسواقنا", description: "استكشف أسواقنا في أفريقيا والشرق الأوسط وأوروبا." },
+      markets: { eyebrow: "منظور إقليمي", title: "أسواقنا", description: "استكشف أسواقنا في أفريقيا وآسيا وأوروبا والأمريكيتين." },
       contact: { eyebrow: "ابدأ محادثة", title: "تواصل معنا", description: "تحدث مع مجموعة ERTKAZ حول متطلباتك." },
     },
   },
