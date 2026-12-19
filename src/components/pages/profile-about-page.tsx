@@ -2,7 +2,6 @@
 
 import { useRef } from "react";
 import { MetricImage } from "@/components/ui/metric-image";
-import { CompanyExpansion } from "@/components/sections/company-expansion";
 import { directoryMetrics, editorialImages } from "@/data/editorial-visuals";
 
 import { Container } from "@/components/layout/container";
@@ -64,18 +63,8 @@ export function ProfileAboutPage({ locale }: { locale: Locale }) {
           return timeline;
         });
 
-        const sectorRows = gsap.from("[data-sector-row]", {
-          y: 34,
-          autoAlpha: 0,
-          duration: 0.9,
-          stagger: 0.055,
-          ease: "expo.out",
-          scrollTrigger: { trigger: ".profile-sectors__list", start: "top 78%", once: true },
-        });
-
         return () => {
           timelines.forEach((timeline) => timeline.kill());
-          sectorRows.kill();
           splits.forEach((split) => split.revert());
         };
       });
@@ -180,17 +169,6 @@ export function ProfileAboutPage({ locale }: { locale: Locale }) {
         </Container>
       </section>
 
-      <section id="sectors" className="profile-sectors" data-profile-section aria-labelledby="profile-sectors-title">
-        <Container>
-          <div className="profile-sectors__heading"><div>
-            <h2 id="profile-sectors-title" data-profile-reveal>{locale === "ar" ? "القطاعات" : "Sectors"}</h2>
-          </div></div>
-          <div className="profile-sectors__list">
-            {copy.sectors.map((sector) => <div className="profile-sectors__row" key={sector} data-sector-row><p>{sector}</p></div>)}
-          </div>
-        </Container>
-      </section>
-      <CompanyExpansion locale={locale} />
 
     </div>
   );

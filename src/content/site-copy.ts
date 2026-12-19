@@ -89,7 +89,7 @@ type SiteCopy = {
     homeLabel: string;
     navigationLabel: string;
   };
-  scaffold: Record<Exclude<SitePage, "home" | "clients" | "partners" | "careers" | "digital">, {
+  scaffold: Record<Exclude<SitePage, "home" | "clients" | "partners" | "careers" | "digital" | "sectors" | "profile">, {
     eyebrow: string;
     title: string;
     description: string;
@@ -101,6 +101,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     navigation: {
       home: "Home",
       about: "About",
+      sectors: "Sectors",
+      profile: "Company Profile",
       clients: "Our Clients",
       partners: "Our Partners",
       services: "Services",
@@ -143,6 +145,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
         description: "ERTKAZ GROUP is a business consulting and strategic advisory firm.",
       },
       about: { title: "About — ERTKAZ GROUP", description: "About ERTKAZ GROUP." },
+      sectors: { title: "Sectors — ERTKAZ GROUP", description: "Explore ERTKAZ GROUP's economic sectors." },
+      profile: { title: "Company Profile — ERTKAZ GROUP", description: "ERTKAZ GROUP company profile." },
       clients: { title: "Our Clients — ERTKAZ GROUP", description: "Explore a selection of ERTKAZ GROUP's clients and their official websites." },
       partners: { title: "Our Partners — ERTKAZ GROUP", description: "Organizations referenced by ERTKAZ GROUP, with links to their own websites." },
       services: { title: "Services — ERTKAZ GROUP", description: "Explore thirteen ERTKAZ GROUP advisory services." },
@@ -224,6 +228,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     navigation: {
       home: "الرئيسية",
       about: "من نحن",
+      sectors: "القطاعات",
+      profile: "الملف التعريفي",
       clients: "عملاؤنا",
       partners: "شركاؤنا",
       services: "خدماتنا",
@@ -263,6 +269,8 @@ export const siteCopy: Record<Locale, SiteCopy> = {
     metadata: {
       home: { title: "ERTKAZ GROUP — استراتيجية اليوم. أثر الغد.", description: "مجموعة ERTKAZ للاستشارات الإدارية والاستراتيجية." },
       about: { title: "من نحن — ERTKAZ GROUP", description: "تعرف إلى مجموعة ERTKAZ." },
+      sectors: { title: "القطاعات — ERTKAZ GROUP", description: "استكشف القطاعات الاقتصادية لمجموعة ERTKAZ." },
+      profile: { title: "الملف التعريفي — ERTKAZ GROUP", description: "الملف التعريفي لمجموعة ERTKAZ." },
       clients: { title: "عملاؤنا — ERTKAZ GROUP", description: "تعرّف إلى نخبة من عملاء مجموعة ERTKAZ واستكشف مواقعهم الرسمية." },
       partners: { title: "شركاؤنا — ERTKAZ GROUP", description: "منظمات أشارت إليها مجموعة ERTKAZ، مع روابط إلى مواقعها الرسمية." },
       services: { title: "خدماتنا — ERTKAZ GROUP", description: "استكشف ثلاث عشرة خدمة استشارية لمجموعة ERTKAZ." },
