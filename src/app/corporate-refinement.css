@@ -92,6 +92,42 @@ html.institutional body .footer-contact a { display: flex; align-items: center; 
 html.institutional body :is(.profile-introduction__layout,.markets-profile__layout,.service-detail__content-layout) { column-gap: clamp(2rem,5vw,4.5rem); }
 html.institutional body :is(.profile-introduction__title,.profile-values-page__title,.profile-sectors__heading h2,.markets-profile__title,.markets-preview__title,.contact-title) { text-wrap: balance; }
 html.institutional body .profile-introduction__story { padding-bottom: 0; }
+/* Keep the introduction compact and readable without a wide empty title column. */
+html.institutional body .profile-introduction__layout {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  align-items: start;
+  gap: clamp(1.5rem, 3vw, 2.5rem) clamp(2rem, 4vw, 4rem);
+}
+html.institutional body .profile-introduction__story {
+  grid-column: 2;
+  width: 100%;
+  min-width: 0;
+}
+html.institutional body .profile-introduction__copy {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 1rem 2rem;
+  width: 100%;
+  max-width: none;
+}
+html.institutional body .profile-introduction__copy p { margin: 0; }
+html.institutional body .profile-introduction__copy .profile-introduction__lead {
+  grid-column: 1 / -1;
+  max-width: 58ch;
+  font-size: clamp(1.15rem, 1.55vw, 1.4rem);
+  line-height: 1.65;
+}
+html.institutional body .profile-introduction__copy p + p { margin-top: 0; }
+html.institutional body .profile-introduction__principles { gap: 1.5rem; margin-top: 0; }
+@media (max-width: 767px) {
+  html.institutional body .profile-introduction { padding-block: 3rem; }
+  html.institutional body .profile-introduction__layout { grid-template-columns: minmax(0, 1fr); gap: 1.25rem; }
+  html.institutional body .profile-introduction__story { grid-column: 1; grid-row: 2; }
+  html.institutional body .profile-introduction__copy { grid-template-columns: minmax(0, 1fr); gap: .8rem; }
+  html.institutional body .profile-introduction__copy .profile-introduction__lead { font-size: 1.125rem; line-height: 1.7; }
+  html.institutional body .profile-introduction__principles { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: .3rem; }
+}
 html.institutional body .profile-introduction__copy .profile-introduction__lead + p { padding-inline-start: 0; }
 html.institutional body .markets-profile__clarification { font-size: 0.9375rem; line-height: 1.75; }
 html.institutional body .markets-preview__region { display: inline-block; }
