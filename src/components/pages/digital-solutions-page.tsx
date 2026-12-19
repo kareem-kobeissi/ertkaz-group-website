@@ -6,6 +6,7 @@ import { EditorialLink } from "@/components/ui/editorial-link";
 import { editorialImages } from "@/data/editorial-visuals";
 import type { Locale } from "@/lib/i18n/config";
 import styles from "./digital-solutions-page.module.css";
+import darkLinkStyles from "@/components/ui/dark-editorial-link.module.css";
 
 const copy = {
   en: {
@@ -48,7 +49,7 @@ export function DigitalSolutionsPage({ locale }: { locale: Locale }) {
       {t.steps.map(([title, description]) => <article key={title}><h3>{title}</h3><p>{description}</p></article>)}
     </div></Container></section>
     <section className={styles.contact}><Container><h2>{t.contact}</h2>
-      <EditorialLink locale={locale} href={`/${locale}/contact#enquiry-form`} label={t.action} />
+      <EditorialLink className={darkLinkStyles.link} locale={locale} href={`/${locale}/contact#enquiry-form`} label={t.action} />
     </Container></section>
     <ImageChapter locale={locale} page="digital" />
     <SiteFooter locale={locale} />

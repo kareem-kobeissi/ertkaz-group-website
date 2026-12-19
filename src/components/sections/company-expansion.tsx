@@ -3,6 +3,7 @@ import { EditorialLink } from "@/components/ui/editorial-link";
 import { profileContent } from "@/content/profile-content";
 import type { Locale } from "@/lib/i18n/config";
 import styles from "./company-expansion.module.css";
+import darkLinkStyles from "@/components/ui/dark-editorial-link.module.css";
 
 const sectors = [
   ["Industrial", "القطاع الصناعي", "Manufacturing, food processing, production and industrial development.", "المصانع والصناعات الغذائية والتحويلية وخطوط الإنتاج والتطوير الصناعي."],
@@ -43,7 +44,7 @@ export function CompanyProfile({ locale }: { locale: Locale }) {
         <div><p className={styles.eyebrow}>{ar ? "تعرّف إلينا" : "Discover ERTKAZ"}</p>
           <h2 id="company-profile-title">{ar ? "الملف التعريفي" : "Company profile"}</h2></div>
         <div><p>{ar ? "الملف التعريفي الجديد قيد الإعداد وسيكون متاحًا للتنزيل قريبًا." : "Our updated company profile is being prepared and will be available to download soon."}</p>
-          <EditorialLink locale={locale} href={`/${locale}/contact#enquiry-form`} label={ar ? "تواصل معنا للاستفسار" : "Contact us to enquire"} />
+          <EditorialLink className={darkLinkStyles.link} locale={locale} href={`/${locale}/contact#enquiry-form`} label={ar ? "تواصل معنا للاستفسار" : "Contact us to enquire"} />
         </div>
       </Container>
     </section>;

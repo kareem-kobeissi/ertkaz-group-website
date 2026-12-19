@@ -1,0 +1,17 @@
+:global(html.institutional body) .link {
+  color: #ffffff;
+  border-color: #d9eef7;
+  background: transparent;
+}
+
+:global(html.institutional body) .link:hover,
+:global(html.institutional body) .link:focus-visible {
+  color: #061f36;
+  background: #d9eef7;
+  border-color: #d9eef7;
+}
+
+:global(html.institutional body) .link:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 4px;
+}
