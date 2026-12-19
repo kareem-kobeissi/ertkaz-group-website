@@ -13,4 +13,14 @@
 .profile .eyebrow { color: var(--brand-ice); }
 .profileLayout { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
 .profileLayout p { line-height: 1.8; }
+.profileDocument { border: 1px solid #637f90; padding: clamp(1.5rem, 3vw, 2.5rem); background: #0b2b43; }
+.documentMeta { display: flex; align-items: center; gap: .8rem; color: var(--brand-ice); font-size: .85rem; letter-spacing: .06em; }
+.profileDocument h3 { margin: 1.75rem 0 .65rem; font-family: var(--font-display); font-size: clamp(1.55rem, 2.2vw, 2.15rem); line-height: 1.4; }
+.profileDocument p { margin: 0; color: #d9eef7; }
+.documentActions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.75rem; }
+.documentActions a { display: inline-flex; align-items: center; justify-content: center; gap: .75rem; min-height: 48px; padding: .7rem 1rem; border: 1px solid var(--brand-ice); text-decoration: none; line-height: 1.4; }
+:global(html.institutional body) .profileDocument .primaryAction { background: var(--brand-ice); color: var(--brand-navy-deep); }
+:global(html.institutional body) .profileDocument .secondaryAction { background: transparent; color: white; }
+:global(html.institutional body) .profileDocument .documentActions a:hover { background: white; border-color: white; color: var(--brand-navy-deep); }
+:global(html.institutional body) .profileDocument .documentActions a:focus-visible { outline: 2px solid white; outline-offset: 4px; }
 @media (max-width: 767px) { .row,.profileLayout { grid-template-columns: 1fr; } .row { gap: .5rem; } }

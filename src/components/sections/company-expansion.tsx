@@ -1,9 +1,8 @@
 import { Container } from "@/components/layout/container";
-import { EditorialLink } from "@/components/ui/editorial-link";
 import { profileContent } from "@/content/profile-content";
+import { ArrowDownToLine, ArrowUpRight, FileText } from "lucide-react";
 import type { Locale } from "@/lib/i18n/config";
 import styles from "./company-expansion.module.css";
-import darkLinkStyles from "@/components/ui/dark-editorial-link.module.css";
 
 const sectors = [
   ["Industrial", "القطاع الصناعي", "Manufacturing, food processing, production and industrial development.", "المصانع والصناعات الغذائية والتحويلية وخطوط الإنتاج والتطوير الصناعي."],
@@ -39,12 +38,23 @@ export function EconomicSectors({ locale }: { locale: Locale }) {
 
 export function CompanyProfile({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
+  const profilePdf = "/documents/Ertkaz_Group_Profile_2026.pdf";
   return <section className={styles.profile} id="company-profile" aria-labelledby="company-profile-title">
       <Container className={styles.profileLayout}>
         <div><p className={styles.eyebrow}>{ar ? "تعرّف إلينا" : "Discover ERTKAZ"}</p>
           <h2 id="company-profile-title">{ar ? "الملف التعريفي" : "Company profile"}</h2></div>
-        <div><p>{ar ? "الملف التعريفي الجديد قيد الإعداد وسيكون متاحًا للتنزيل قريبًا." : "Our updated company profile is being prepared and will be available to download soon."}</p>
-          <EditorialLink className={darkLinkStyles.link} locale={locale} href={`/${locale}/contact#enquiry-form`} label={ar ? "تواصل معنا للاستفسار" : "Contact us to enquire"} />
+        <div className={styles.profileDocument}>
+          <div className={styles.documentMeta}><FileText size={24} aria-hidden="true" /><span>PDF · 2026</span></div>
+          <h3>{ar ? "الملف التعريفي لمجموعة ارتكاز" : "ERTKAZ GROUP company profile"}</h3>
+          <p>{ar ? "تعرّف إلى مجموعة ارتكاز، خدماتنا والقطاعات والأسواق التي نعمل فيها." : "Discover ERTKAZ GROUP, our services, sectors and markets."}</p>
+          <div className={styles.documentActions}>
+            <a className={styles.primaryAction} href={profilePdf} target="_blank" rel="noopener noreferrer">
+              <span>{ar ? "عرض الملف" : "View profile"}</span><ArrowUpRight size={18} aria-hidden="true" />
+            </a>
+            <a className={styles.secondaryAction} href={profilePdf} download="Ertkaz_Group_Profile_2026.pdf">
+              <span>{ar ? "تنزيل الملف" : "Download PDF"}</span><ArrowDownToLine size={18} aria-hidden="true" />
+            </a>
+          </div>
         </div>
       </Container>
     </section>;
