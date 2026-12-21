@@ -2,7 +2,7 @@ export const locales = ["en", "ar"] as const;
 
 export type Locale = (typeof locales)[number];
 
-export const pages = ["home", "about", "sectors", "profile", "clients", "partners", "services", "digital", "markets", "careers", "contact"] as const;
+export const pages = ["home", "about", "sectors", "profile", "clients", "partners", "services", "digital", "markets", "media", "careers", "contact"] as const;
 
 export type SitePage = (typeof pages)[number];
 
@@ -23,6 +23,7 @@ export const pageSegments: Record<SitePage, string> = {
   services: "services",
   digital: "digital",
   markets: "markets",
+  media: "media",
   careers: "careers",
   contact: "contact",
 };

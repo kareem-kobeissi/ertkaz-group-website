@@ -17,6 +17,7 @@ const destinations: Record<SitePage, readonly [SitePage, SitePage]> = {
   digital: ["services", "contact"],
   sectors: ["services", "markets"],
   profile: ["about", "contact"],
+  media: ["profile", "about"],
 };
 /** A useful next chapter, rather than a repeated gallery or decorative slogan. */
 export function ImageChapter({ locale, page }: { locale: Locale; page: SitePage }) {
