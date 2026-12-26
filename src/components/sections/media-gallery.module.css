@@ -12,7 +12,6 @@
 .grid li { min-width: 0; }
 .tile { display: block; position: relative; width: 100%; aspect-ratio: 4 / 3; padding: 0; border: 0; overflow: hidden; background: var(--brand-navy); cursor: zoom-in; }
 .tile img { object-fit: cover; object-position: center 44%; transition: transform 220ms ease; }
-.tile[data-logo] img { object-fit: contain; }
 .tile:hover img { transform: scale(1.035); }
 .zoom { position: absolute; inset-inline-end: .45rem; inset-block-end: .45rem; display: grid; place-items: center; min-width: 32px; min-height: 32px; background: var(--brand-navy-deep); color: white; }
 .filters button:focus-visible,.tile:focus-visible { outline: 2px solid var(--brand-blue); outline-offset: 3px; }
@@ -26,6 +25,9 @@
 .dialog button:focus-visible { outline: 2px solid white; outline-offset: 2px; }
 .fullPhoto { position: relative; height: min(67dvh, 44rem); margin: 0; background: #061725; }
 .fullPhoto img { object-fit: contain; }
+.frame { position: absolute; inset: 0; visibility: hidden; }
+.frame[data-active] { visibility: visible; }
+.frame [data-media-full]:not([data-ready]) { opacity: 0; }
 .controls { display: grid; grid-template-columns: 44px minmax(0, 1fr) 44px; align-items: center; gap: .65rem; padding-block-start: .65rem; }
 .controls p { margin: 0; text-align: center; line-height: 1.4; }
 .controls bdi { display: block; margin-top: .25rem; color: var(--brand-ice); font-size: .85rem; }

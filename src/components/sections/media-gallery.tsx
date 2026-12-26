@@ -8,6 +8,22 @@ import { mediaAlbumPath, mediaCount, mediaGroups, selectedCaptions } from "@/dat
 import type { Locale } from "@/lib/i18n/config";
 import styles from "./media-gallery.module.css";
 
+function PhotoFrame({ preview, full, label, active }: { preview: string; full: string; label: string; active: boolean }) {
+  const [fullReady, setFullReady] = useState(false);
+  const priority = active ? "high" : "low";
+
+  return (
+    <div className={styles.frame} data-media-frame data-active={active || undefined}
+      aria-hidden={!active} role="img" aria-label={label}>
+      <Image src={preview} alt="" fill unoptimized sizes="(max-width: 700px) 94vw, 85vw"
+        loading="eager" fetchPriority={priority} data-media-preview />
+      <Image src={full} alt="" fill unoptimized sizes="(max-width: 700px) 94vw, 85vw"
+        loading="eager" fetchPriority={active ? "auto" : "low"} data-media-full data-ready={fullReady || undefined}
+        onLoad={() => setFullReady(true)} />
+    </div>
+  );
+}
+
 export function MediaGallery({ locale }: { locale: Locale }) {
   const ar = locale === "ar";
   const [groupIndex, setGroupIndex] = useState(0);
@@ -24,6 +40,10 @@ export function MediaGallery({ locale }: { locale: Locale }) {
   };
   const photoSrc = (index: number, thumbnail = false) =>
     `${mediaAlbumPath}/${group.id}-${String(index + 1).padStart(2, "0")}${thumbnail ? "-thumb" : ""}.webp`;
+  // Keep both neighbours mounted so changing slides can reuse their decoded images.
+  const nearbyPhotos = activeIndex === null ? [] : Array.from(new Set([
+    activeIndex, (activeIndex + 1) % group.size, (activeIndex - 1 + group.size) % group.size,
+  ]));
 
   useEffect(() => {
     const dialog = dialogRef.current;
@@ -67,7 +87,6 @@ export function MediaGallery({ locale }: { locale: Locale }) {
           {Array.from({ length: group.size }, (_, i) => (
             <li key={photoSrc(i)}>
               <button type="button" className={styles.tile} data-media-photo
-                data-logo={group.id === "selected" && i === 4 || undefined}
                 aria-label={ar ? `تكبير الصورة: ${photoName(i)}` : `Enlarge image: ${photoName(i)}`}
                 aria-haspopup="dialog" onClick={() => openPhoto(i)}>
                 <Image src={photoSrc(i, true)} alt="" fill unoptimized sizes="(max-width: 600px) 50vw, (max-width: 1000px) 33vw, 25vw" />
@@ -92,7 +111,10 @@ export function MediaGallery({ locale }: { locale: Locale }) {
             aria-label={ar ? "إغلاق" : "Close"}><X size={24} aria-hidden="true" /></button>
           {activeIndex !== null && <>
             <figure className={styles.fullPhoto}>
-              <Image src={photoSrc(activeIndex)} alt={photoName(activeIndex)} fill unoptimized sizes="(max-width: 700px) 94vw, 85vw" loading="eager" />
+              {nearbyPhotos.map(index => (
+                <PhotoFrame key={photoSrc(index)} preview={photoSrc(index, true)} full={photoSrc(index)}
+                  label={photoName(index)} active={index === activeIndex} />
+              ))}
             </figure>
             <div className={styles.controls}>
               <button type="button" onClick={() => step(-1)} aria-label={ar ? "الصورة السابقة" : "Previous image"}><Previous size={21} aria-hidden="true" /></button>
